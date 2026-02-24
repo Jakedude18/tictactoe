@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+
+<head>
+    <style>
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 5px; /* spacing between squares */
+            margin: 20px auto;
+            width: max-content;
+        }
+
+        .square {
+            width: 100px;
+            height: 100px;
+            background-color: #f8f8f8;
+            
+            border: 3px solid black;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 70px; /* Large X and O */
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .square:hover {
+            background-color: lightblue;
+        }
+
+        .status{
+            border: 3px solid black;
+            width: 500px;
+            height: 50px; 
+            align-items: center;
+        }
+
+    </style>
+</head>
+<main>
+    <body>
+        <h1>
+            Watch Your Toes
+        </h1>
+        <div class= "status" id="turn"> <p> X's turn <p> </div>
+        <button onClick="resetGame()">Reset Game</button>
+        <div class="board">
+            <script>
+
+                const NUM_SQUARES = 9;
+
+                exTurn = Math.random() < 0.5;
+                
+                for (i=0; i<NUM_SQUARES; i++)
+                {
+                    id = "sq"+i;
+                    document.write( "<div class='square' id='" + id + "'></div>" );
+                    document.getElementById("sq"+i).addEventListener("click", function() {
+                        if(this.textContent === ""){
+                            if (exTurn){
+                                this.textContent = "X";       
+                            }
+                            else {
+                                this.textContent = "O"
+                            }
+                            exTurn = !exTurn
+                        }
+                        setTurn();
+                        alert("You clicked square #" + this.id); 
+                    });
+                }
+
+                setTurn()
+
+                function setTurn(){
+                    turn = "O";
+                    if (exTurn){
+                        turn = "X";
+                    }
+                    document.getElementById("turn").innerHTML = turn+"'s Turn";
+                }
+
+                function resetGame(){
+                    for(i=0; i<NUM_SQUARES; i++){
+                        document.getElementById("sq"+i).textContent = "";
+                        setTurn();
+                    }
+                }
+
+                
+            </script>
+        </div>
+        <div class = "status"> <p> Get three in a row to win! <p> </div>
+    </body>
+</main>
+
+
+
